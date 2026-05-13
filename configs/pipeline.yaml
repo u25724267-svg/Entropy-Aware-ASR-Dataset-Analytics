@@ -1,0 +1,89 @@
+# =============================================================================
+# DSFSI · Series I · Day 1 — Pipeline Configuration
+# Entropy-Aware ASR Dataset Analytics
+# =============================================================================
+# All tunable knobs live here.  Every stage reads this file via configs/load.py.
+# Do NOT hardcode paths or hyper-parameters inside stage scripts.
+# =============================================================================
+
+# ── Dataset ──────────────────────────────────────────────────────────────────
+dataset:
+  hf_repo: "dsfsi-anv/za-african-next-voices"
+  # Set to true to use HuggingFace streaming (recommended for datasets > 50 GB)
+  stream: false
+  # Leave empty to process all splits; list specific splits to restrict, e.g. ["train"]
+  splits: []
+
+# ── Paths (relative to project root) ─────────────────────────────────────────
+paths:
+  outputs_dir:      "outputs"
+  audio_clean_dir:  "outputs/audio_clean"
+  subsets_dir:      "outputs/subsets"
+  plots_dir:        "outputs/plots"
+  master_metadata:  "outputs/master_metadata.csv"
+  preprocessing_log: "outputs/preprocessing_log.csv"
+  inference_results: "outputs/inference_results.json"
+  token_confidence:  "outputs/token_confidence.csv"
+  entropy_metrics:   "outputs/entropy_metrics.csv"
+  instability_report: "outputs/instability_report.csv"
+  ranked_samples:    "outputs/ranked_samples.csv"
+  checkpoint_dir:    "outputs/checkpoints"
+
+# ── Audio Preprocessing ───────────────────────────────────────────────────────
+audio:
+  sample_rate: 16000        # Hz — canonical sample rate for all three ASR models
+  mono: true
+  min_duration_sec: 1.0     # Reject clips shorter than this
+  peak_normalize: true      # Normalize peak amplitude to [-1, 1]
+  n_jobs: -1                # joblib parallelism: -1 = use all cores
+
+# ── ASR Inference ─────────────────────────────────────────────────────────────
+inference:
+  models:
+    whisper:
+      hf_id: "openai/whisper-large-v3"
+      # For faster-whisper use compute_type float16 on GPU, int8 on CPU
+      compute_type: "float16"
+      beam_size: 1           # greedy — deterministic confidence scores
+      word_timestamps: true
+    wav2vec2:
+      hf_id: "facebook/wav2vec2-large-xlsr-53"
+    mms:
+      hf_id: "facebook/mms-1b-all"
+  batch_size: 8             # samples per GPU batch
+  checkpoint_every: 500     # save inference checkpoint every N samples
+  device: "cuda"            # "cuda" or "cpu"
+
+# ── Stage 07 — Shannon Ranking ────────────────────────────────────────────────
+ranking:
+  alpha: 1.0   # weight on confidence  →  S(d) = alpha*C(d) - beta*H(d)
+  beta:  1.0   # weight on entropy
+  # Normalisation applied before combining: "zscore" or "minmax"
+  normalisation: "zscore"
+
+# ── Stage 08 — Shannon Subsets ────────────────────────────────────────────────
+subsets:
+  thresholds: [0.90, 0.70, 0.50]   # top-N% by S_mean
+  push_to_hub: false                 # set true to push subsets to HuggingFace Hub
+  hf_org: "dsfsi-anv"               # HF org to push to (if push_to_hub is true)
+
+# ── Stage 09 — Clustering ─────────────────────────────────────────────────────
+clustering:
+  umap:
+    n_neighbors: 30
+    min_dist: 0.1
+    n_components: 2
+    random_state: 42
+  tsne:
+    perplexity: 40
+    n_components: 2
+    random_state: 42
+  top_speakers: 50        # restrict speaker colouring to top-N speakers by count
+  dpi: 300
+  # Mankind palette from the protocol document
+  palette:
+    navy:  "#0B2545"
+    gold:  "#B08A4A"
+    slate: "#4A5568"
+    accent: "#E8C547"
+    soft_white: "#F5F5F0"

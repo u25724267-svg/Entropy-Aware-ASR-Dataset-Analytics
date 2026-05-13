@@ -1,0 +1,33 @@
+DSFSI FirstBatchProtocol·SeriesI
+status,reason.
+UseClaude—Copy/PastePrompt
+“Write stage02_preprocess.py that reads master_metadata.csv, loads each audio file
+with librosa at 16 kHz mono, peak-normalizes, and writes the cleaned waveform to
+audio_clean/{sample_id}.wav. Reject files that are corrupted, empty, or shorter than 1
+second. Logeverydecision(kept/rejectedandwhy)topreprocessing_log.csv. Usetqdmfor
+progressandjoblib.Parallelformulti-corespeed.”
+Deliverable
+audio_clean/ preprocessing_log.csv
+7. Stage 03 — ASR Inference
+STAGE03
+Run all three ASR models over the cleaned audio. Capture not just text but the model’s
+uncertainty: tokenlogprobs,beams,timestamps.
+LabAssistant—YourJob
+1. ProvisionGPU(A100/H100ideal;consumer24GBalsoworkableforWhisper).
+2. Load each model from Hugging Face: openai/whisper-large-v3,
+facebook/wav2vec2-large-xlsr-53,facebook/mms-1b-all.
+3. Foreverycleanedclip,runinferenceandpersist: tokens,tokenlogprobs,beam
+outputs(whenavailable),word-leveltimestamps.
+4. Writeoneconsolidatedinference_results.jsonkeyedbysample_id,withthree
+modelentrieseach.
+UseClaude—Copy/PastePrompt
+“Write stage03_inference.py that runs three ASR models over every WAV in
+audio_clean/: openai/whisper-large-v3, facebook/wav2vec2-large-xlsr-53,
+facebook/mms-1b-all. For every utterance and every model, capture: predicted text,
+per-token ids, per-token log-probabilities, top-5 beam outputs if available, and word
+timestamps. Write everything to inference_results.json as {sample_id: {whisper:
+{...}, w2v2: {...}, mms: {...}}}. Batch on GPU, save checkpoints every 500
+samplessowecanresume.”
+Deliverable
+inference_results.json
+—6—

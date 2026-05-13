@@ -1,0 +1,27 @@
+DSFSI FirstBatchProtocol·SeriesI
+Deliverable
+plots/(8high-resolutionPNGs)
+14. Day 1 Deliverables
+ThecompleteartifactsetreturnedattheendofDay1:
+Artifact Stage
+master_metadata.csv 01
+audio_clean/ 02
+preprocessing_log.csv 02
+inference_results.json 03
+token_confidence.csv 04
+entropy_metrics.csv 05
+instability_report.csv 06
+ranked_samples.csv 07
+shannon_90/70/50.csv 08
+subsets/ 08
+plots/ 09
+15. Research Hypothesis
+Smaller,high-quality,entropy-filtered ASRdatasetsmayoutperformlargernoisy
+multilingualdatasetsinAfricanlow-resourcespeechrecognitionsystems.
+16. Expected Outcome
+Thisbatchshouldestablish:
+• entropydistributionsacrossmultilingualAfricanspeech
+• confidence-awaredatasetintelligence
+• identificationofhigh-valueShannonSpeechsamples
+• foundationsforfutureentropy-awareASRtrainingexperiments
+—11—

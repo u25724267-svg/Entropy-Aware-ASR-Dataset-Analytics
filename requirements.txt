@@ -1,0 +1,42 @@
+# Entropy-Aware ASR Dataset Analytics — Python Dependencies
+# DSFSI · Series I · Day 1
+# ──────────────────────────────────────────────────────────────────────────────
+# Install with:
+#   pip install -r requirements.txt
+#
+# GPU note: for CUDA 12.x replace torch with:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# ── Core ───────────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# ── Data ───────────────────────────────────────────────────────────────────────
+datasets>=2.18.0          # HuggingFace Datasets — Stage 01 / 08
+pandas>=2.0.0
+numpy>=1.26.0
+pyarrow>=14.0             # Parquet support for HF datasets export
+
+# ── Audio ──────────────────────────────────────────────────────────────────────
+librosa>=0.10.1           # Audio loading / resampling — Stage 02
+soundfile>=0.12.1         # WAV write — Stage 02
+
+# ── ASR / ML ───────────────────────────────────────────────────────────────────
+torch>=2.2.0
+torchaudio>=2.2.0
+transformers>=4.40.0      # Whisper, wav2vec2, MMS — Stage 03
+accelerate>=0.28.0        # Required by transformers for large models
+faster-whisper>=1.0.0     # Optional: faster Whisper inference backend
+
+# ── Parallelism / Progress ─────────────────────────────────────────────────────
+joblib>=1.3.0             # Parallel preprocessing — Stage 02
+tqdm>=4.66.0              # Progress bars
+
+# ── Visualisation ─────────────────────────────────────────────────────────────
+matplotlib>=3.8.0         # Plotting — Stage 09
+umap-learn>=0.5.5         # UMAP — Stage 09
+scikit-learn>=1.4.0       # t-SNE + utilities — Stage 09
+
+# ── Dev / Notebook ────────────────────────────────────────────────────────────
+ipykernel                 # Jupyter kernel for exploratory work
+pdfplumber                # Used only for PDF ingestion during setup

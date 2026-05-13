@@ -1,0 +1,33 @@
+DSFSI FirstBatchProtocol·SeriesI
+• Shannon-90—top90%ofsamplesbyquality(lowest-entropy90%).
+• Shannon-70—top70%.
+• Shannon-50—top50%.
+LabAssistant—YourJob
+1. Readranked_samples.csv.
+2. Slicethetop90%,70%,50%byS_mean.
+3. ExporteachsubsetasbothaCSVmanifestandaHuggingFacedatasetspush-
+readyfolder.
+UseClaude—Copy/PastePrompt
+“Write stage08_subsets.py that reads ranked_samples.csv and produces three subsets:
+shannon_90.csv, shannon_70.csv, shannon_50.csv, taking the top 90/70/50 percent by
+S_mean. AlsoexporteachasaHuggingFacedatasetsfolderundersubsets/shannon_{N}/so
+wecanpushtotheHublater.”
+Deliverable
+shannon_90.csv shannon_70.csv shannon_50.csv subsets/
+13. Stage 09 — Embedding & Clustering
+STAGE09
+Projectthedatasetinto2Dsothestructureisvisibletohumans. Useencoderhiddenstates
+asembeddings.
+RunUMAPandt-SNE.Colorpointsby: language,entropyquartile,instabilityflag,speaker.
+LabAssistant—YourJob
+1. For each sample, extract the encoder hidden state from Whisper (mean over
+time).
+2. RunUMAP(n_neighbors=30, min_dist=0.1)andt-SNE(perplexity=40).
+3. Plotfourcolorings: language,entropyquartile,is_unstable,speaker(top-50).
+4. Save8PNGs(4colorings×2methods)at300dpi.
+UseClaude—Copy/PastePrompt
+“Writestage09_cluster.pythatextractsWhisperencodermean-pooledhiddenstatesforevery
+sample,runsUMAPandt-SNE,andproduces8plotscoloredbylanguage,entropyquartile,
+instabilityflag,andspeaker(top-50). SavePNGsat300dpitoplots/. Usematplotlibwith
+acleanMankindpalette: navy#0B2545,gold#B08A4A,slate#4A5568.”
+—10—

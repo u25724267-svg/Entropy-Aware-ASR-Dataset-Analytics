@@ -1,0 +1,10 @@
+DSFSI FirstBatchProtocol·SeriesI
+A · INGEST
+Stages1–2·Datasetloading·Audionormalization
+B · INFERENCE
+Stages3–5·Multi-modeltranscription·Confidence·Entropy
+C · ANALYZE & RANK
+Stages6–8·Stability·Shannonscore·Subsetgeneration
+D · VISUALIZE
+Stage9·UMAP/t-SNEclustering
+—4—

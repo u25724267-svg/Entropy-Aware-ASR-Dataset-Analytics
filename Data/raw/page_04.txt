@@ -1,0 +1,25 @@
+DSFSI FirstBatchProtocol·SeriesI
+1. Objective
+Performlarge-scaleinferenceandentropyanalyticsontheZAAfricanNextVoicesdataset
+toinvestigatewhethersmaller,high-qualityentropy-filteredASRdatasetscanoutperform
+larger,noisydatasetsinmultilingualAfricanASRsystems.
+Thisbatchisfocusedonlyon:
+• ASRinferenceacrossthreemodels
+• token-levelconfidenceextraction
+• Shannonentropycomputation
+• datasetranking
+• ShannonSpeechsubsetgeneration
+NofinetuningorretrainingisrequiredduringDay1.
+2. Dataset
+ZAAfricanNextVoices—multilingualSouthAfricanASRcorpus.
+https://huggingface.co/datasets/dsfsi-anv/za-african-next-voices
+3. Models
+InferenceisperformedwiththreeproductionASRsystemschosenforarchitecturaldiversity:
+• WhisperLargeV3—encoder–decoder,multilingual,robusttonoise.
+• wav2vec2XLSR—self-supervised,strongonlow-resourcefine-tuning.
+• MMS—Meta’smassivelymultilingualspeechmodel,broadlanguagecoverage.
+Triangulatingacrossthreemodelsletsusisolatedatasetuncertaintyfrommodeluncertainty.
+4. Pipeline Overview
+TheDay1pipelinegroupsninestagesintofouroperationalphases. Eachphaseproducesa
+verifiableartifactbeforethenextphasebegins.
+—3—

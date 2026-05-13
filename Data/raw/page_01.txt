@@ -1,0 +1,12 @@
+DSFSI
+FIRSTBATCHPROTOCOL—SERIESI
+Entropy-Aware ASR
+Dataset Analytics
+Day 1 — Inference, Confidence,
+and Shannon Speech Subsets
+Aninvestigationintowhethersmaller,entropy-filteredASRdatasets
+canoutperformlargernoisycorporainlow-resource
+multilingualAfricanspeechrecognition.
+PRINCIPALINVESTIGATOR
+DSFSI
+May11,2026

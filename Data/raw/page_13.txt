@@ -1,0 +1,45 @@
+DSFSI FirstBatchProtocol·SeriesI
+A. Glossary
+ASR AutomaticSpeechRecognition—modelthattranscribesaudiototext.
+Token Thesmallestunitamodelemits(sub-word,character,orbyte-pair).
+Logprob Logofatokenprobability. Higher(lessnegative)=moreconfident.
+Confidence p = exp(logprob). Themodel’sprobabilityforitschosentoken.
+Shannonentropy
+H(X) = −∑p(x)logp(x). Information-theoreticuncertainty.
+Beam Alternativedecodingpathsthemodelconsidered. Diversity=uncertainty.
+WER/CER Word/CharacterErrorRateagainstgroundtruth.
+UMAP/t-SNE
+Algorithmsthatprojecthigh-dimvectorsto2Dforvisualization.
+ShannonSpeechSubset
+AdatasetfilteredbyourS(d) = αC−βH score.
+B. Suggested Repository Layout
+mankind-day1/
+pyproject.toml
+README.md
+configs/
+pipeline.yaml
+src/
+stage01_load.py
+stage02_preprocess.py
+stage03_inference.py
+stage04_confidence.py
+stage05_entropy.py
+stage06_stability.py
+stage07_rank.py
+stage08_subsets.py
+stage09_cluster.py
+outputs/
+master_metadata.csv
+audio_clean/
+inference_results.json
+token_confidence.csv
+entropy_metrics.csv
+instability_report.csv
+ranked_samples.csv
+shannon_90.csv
+shannon_70.csv
+shannon_50.csv
+subsets/
+plots/
+ENDOFPROTOCOL—SERIESI,DAY1
+—12—

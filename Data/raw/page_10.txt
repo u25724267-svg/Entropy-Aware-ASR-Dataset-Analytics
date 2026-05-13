@@ -1,0 +1,31 @@
+DSFSI FirstBatchProtocol·SeriesI
+(c)detected-languagemismatchwiththeground-truthlanguagetag,(d)per-sampleWERand
+CERbetweenpredictedandground-truthtranscript. Outputinstability_report.csvwith
+onerowper(sample_id,model)andafinalbooleanis_unstablecolumn.”
+Deliverable
+instability_report.csv
+11. Stage 07 — Shannon Speech Ranking
+STAGE07
+Combineconfidenceandentropyintoasinglequalityscore:
+S(d) = αC(d)−βH(d)
+whereC(d)istheconfidencescore, H(d)istheentropyscore,andα,βaretunableweights.
+Lowerentropy+higherconfidenceyieldshigherquality. Rankallutterancesfromhighestto
+lowestquality.
+LabAssistant—YourJob
+1. Jointoken_confidence.csvandentropy_metrics.csvonsample_idandmodel.
+2. Z-scorenormalizeconfidenceandentropyacrossthedataset(permodel).
+3. ComputeS(d)withdefaultα = 1, β = 1. Makeα,βconfigurable.
+4. AverageacrossthethreemodelstogetasingleShannonscoreperutterance.
+5. Rankdescending,writeranked_samples.csv.
+UseClaude—Copy/PastePrompt
+“Write stage07_rank.py that joins token_confidence.csv and entropy_metrics.csv on
+(sample_id,model). Z-scorenormalizeconfidenceandutterance_entropypermodel. Compute
+S = α·C−β·H with configurable α,β from CLI flags (defaults 1.0 and 1.0). Average S
+acrossthethreemodelspersample_id. Rankdescendingandwriteranked_samples.csvwith
+columns: sample_id,language,S_whisper,S_w2v2,S_mms,S_mean,rank.”
+Deliverable
+ranked_samples.csv
+12. Stage 08 — Shannon Speech Subsets
+STAGE08
+Materializetherankedlistasthreefilteredsubsetsfordownstreamtrainingexperiments.
+—9—

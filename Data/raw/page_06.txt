@@ -1,0 +1,34 @@
+DSFSI FirstBatchProtocol·SeriesI
+5. Stage 01 — Dataset Loading
+STAGE01
+Loadalldatasetsplitsandmetadata. Buildthemasterindexthateverylaterstagejoinsonto.
+Requiredfields: sampleid,language,speakerid,transcript,audiopath,duration.
+LabAssistant—YourJob
+1. SetupPython3.10+withdatasets,librosa,pandas.
+2. Pullthedataset: datasets.load_dataset("dsfsi-anv/za-african-next-voices").
+3. Iterateeverysplit,extractthesixrequiredfields,writeonerowperutterance.
+4. Savetomaster_metadata.csv.
+5. Logtherowcountbylanguageandsplitasasanitycheck.
+UseClaude—Copy/PastePrompt
+InClaudeCode,inanemptyrepofolder:
+“Build a Python script stage01_load.py that downloads the Hugging Face dataset
+dsfsi-anv/za-african-next-voices, extracts six fields per utterance (sam-
+ple_id, language, speaker_id, transcript, audio_path, duration), and writes them to
+master_metadata.csv. Print a per-language row count summary at the end. Use the
+datasetslibraryandstreamifthedatasetexceeds50GB.”
+Deliverable
+master_metadata.csv
+6. Stage 02 — Audio Preprocessing
+STAGE02
+Bring every clip to a single canonical form so downstream models see the same input
+distribution.
+Targets: monochannel,16kHzsamplerate,peak-normalizedwaveform. Reject: corrupted
+files,emptyaudio,duration<1second.
+LabAssistant—YourJob
+1. Readmaster_metadata.csv.
+2. Foreachaudiofile: loadwithlibrosa.load(sr=16000, mono=True),normalize
+peakamplitude.
+3. Rejectandlogfilesthatfailanycheck.
+4. WritecleanedWAVstoaudio_clean/preservingsample_idnaming.
+5. Output a preprocessing log: preprocessing_log.csv with columns sample_id,
+—5—

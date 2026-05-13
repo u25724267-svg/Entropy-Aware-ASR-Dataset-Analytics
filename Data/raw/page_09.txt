@@ -1,0 +1,36 @@
+DSFSI FirstBatchProtocol·SeriesI
+LabAssistant—YourJob
+1. Foreverytoken,takethemodel’stop-k probabilitydistributionfromlogitsif
+available;ifonlythechosentoken’slogprobisstored,treatitasaBernoulliover
+(chosen,1−p)andcomputethatsimpler H.
+2. Aggregatetoutterance-levelstatistics.
+3. Saveentropy_metrics.csv.
+UseClaude—Copy/PastePrompt
+“Writestage05_entropy.pythatreadsinference_results.json,computesShannonentropy
+per token and per utterance for each ASR model, plus entropy variance and entropy den-
+sity (utterance entropy / duration in seconds). If the JSON only contains the chosen to-
+ken’s logprob, fall back to a binary Shannon entropy H = −plogp−(1− p)log(1− p).
+Save entropy_metrics.csv with columns: sample_id, model, token_entropy_mean, utter-
+ance_entropy,entropy_var,entropy_density.”
+Deliverable
+entropy_metrics.csv
+10. Stage 06 — Alignment Stability Analysis
+STAGE06
+DetectsampleswhereASRoutputisstructurallyunreliable,regardlessofconfidence.
+Measure: timestampconsistency(Whispervs.wav2vec2alignmentdrift),repeated-token
+instability (decoding loops), decoding collapse, multilingual confusion (model emitting
+tokensofthewronglanguage).
+Flagunstableutterances,noisysamples,andtranscriptmismatchesagainsttheground-truth
+transcriptwhenpresent.
+LabAssistant—YourJob
+1. ComparetimestampsbetweenWhisperandwav2vec2forthesameutterance—
+largedrift=unstable.
+2. Flaganyutterancewherethesametokenrepeats>3timesconsecutively.
+3. Flagifthemodel’spredictedlanguagediffersfromtheground-truthlanguage
+tag.
+4. ComputeWER/CERbetweenpredictionsandground-truthtranscript.
+5. Writeinstability_report.csv.
+UseClaude—Copy/PastePrompt
+“Writestage06_stability.pythatflagsunstableASRpredictions: (a)Whispervswav2vec2
+timestampdriftgreaterthan0.5seconds,(b)anytokenrepeatingmorethan3timesinarow,
+—8—

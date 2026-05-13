@@ -1,0 +1,36 @@
+DSFSI FirstBatchProtocol·SeriesI
+8. Stage 04 — Token Confidence Extraction
+STAGE04
+Distillper-utteranceconfidencestatisticsfromtherawtokenprobabilities.
+Foreachutterancecompute:
+• averagetokenconfidence p¯
+• minimumtokenconfidence p
+min
+• confidencevarianceσ2
+p
+LabAssistant—YourJob
+1. Readinference_results.json.
+2. Forevery(sample,model)pair,converttokenlogprobstoprobabilities.
+3. Computemean,minimum,andvariance.
+4. Write token_confidence.csv with columns: sample_id, model, mean_conf,
+min_conf,var_conf.
+UseClaude—Copy/PastePrompt
+“Write stage04_confidence.py that loads inference_results.json, and for every (sam-
+ple_id,model)computesmean,min,andvarianceoftokenprobabilities(expoflogprobs). Save
+totoken_confidence.csvwithcolumns: sample_id,model,mean_conf,min_conf,var_conf.”
+Deliverable
+token_confidence.csv
+9. Stage 05 — Entropy Computation
+STAGE05
+ComputeShannonentropypertokenandperutterance:
+∑
+H(X) = − p(x)logp(x)
+x
+where p(x)isthepredictedtokenprobability. Low H indicatesaconfident,stableprediction;
+high H indicatesuncertaintyornoise.
+Foreverysamplecompute:
+• tokenentropy(vectorofper-token H)
+• utteranceentropy(meanoftokenentropies)
+• entropyvarianceacrosstheutterance
+• entropydensity(utteranceentropynormalizedbyduration)
+—7—

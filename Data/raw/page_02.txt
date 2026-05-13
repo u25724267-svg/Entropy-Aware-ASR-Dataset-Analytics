@@ -1,0 +1,29 @@
+DSFSI FirstBatchProtocol·SeriesI
+Executive Summary
+ThisdocumentdefinestheDay1protocolforprocessingtheZAAfricanNextVoicesdataset
+throughthreeproductionASRsystems—WhisperLargeV3,wav2vec2-XLSR,andMMS—
+toproducetoken-levelconfidenceandShannonentropyanalytics. Theoutputisaranked
+dataset(theShannonSpeechSubset)designedtotestwhetherquality-filteredtrainingdata
+outperformslarger,noisiercorporaonlow-resourceAfricanlanguages.
+Day1deliberatelyexcludesfinetuning. Theobjectiveisintelligenceaboutthedataset,not
+modelstrainedonit.
+Smaller,high-quality,entropy-filtered ASRdatasetsmayoutperformlargernoisy
+multilingualdatasetsinAfricanlow-resourcespeechrecognitionsystems.
+Contents
+ExecutiveSummary 1
+1 Objective 3
+2 Dataset 3
+3 Models 3
+4 PipelineOverview 3
+5 Stage01—DatasetLoading 5
+6 Stage02—AudioPreprocessing 5
+7 Stage03—ASRInference 6
+8 Stage04—TokenConfidenceExtraction 7
+9 Stage05—EntropyComputation 7
+10 Stage06—AlignmentStabilityAnalysis 8
+11 Stage07—ShannonSpeechRanking 9
+12 Stage08—ShannonSpeechSubsets 9
+13 Stage09—Embedding&Clustering 10
+14 Day1Deliverables 11
+15 ResearchHypothesis 11
+—1—
